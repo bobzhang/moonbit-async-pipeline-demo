@@ -68,7 +68,7 @@ async fn collector(output : @aqueue.Queue[Done], start : Int64) -> Unit {
     let r = output.get()
     let elapsed = @async.now() - start // ms since pipeline start
     let line = "[t+\{pad4(elapsed.to_int())}ms]  worker \{r.worker} -> #\{pad2(r.job_id)}: \{r.text}\n"
-    @stdio.stdout.write(line)
+    @stdio.stdout.text.write(line)
   }
 }
 
@@ -109,7 +109,7 @@ async fn pipeline() -> Unit {
     output.close()
   })
   let total = @async.now() - start
-  @stdio.stdout.write("\ndone in \{total}ms with \{n_workers} workers\n")
+  @stdio.stdout.text.write("\ndone in \{total}ms with \{n_workers} workers\n")
 }
 
 ///|
